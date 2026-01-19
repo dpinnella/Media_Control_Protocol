@@ -1,6 +1,8 @@
 #include <cstdint>
 #include <vector>
 
+#define MIN_PACKET_SIZE 6
+
 class Packet{
     public:
     uint8_t start = 0x02;
@@ -18,12 +20,11 @@ class Packet{
         //this->checksum = calculateChecksum();
     }
 
+    static bool decode(uint8_t* buff, size_t len, Packet &packet);
+    static bool encode(uint8_t* buff, size_t &len, Packet &packet);
 
-    std::vector<uint8_t> toBytes() const;
-
-    static Packet fromBytes(const std::vector<uint8_t>& data);
-
-    uint16_t calculateChecksum() const;
+    uint8_t computeChecksum(uint8_t* buff, size_t buffLen);
     bool verifyChecksum() const;
 
+    
 };
